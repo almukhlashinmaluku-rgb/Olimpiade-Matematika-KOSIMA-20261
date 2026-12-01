@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAT Olimpiade Matematika SMP (35 Soal)</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #3b82f6;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #1e293b;
+            --border: #cbd5e1;
+            --success: #16a34a;
+            --warning: #eab308;
+            --danger: #dc2626;
+        }
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { margin: 0; background-color: var(--bg); color: var(--text); }
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        header h1 { margin: 0; font-size: 1.1rem; }
+        .header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .violation-badge {
+            background: rgba(220, 38, 38, 0.9);
+            color: white;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        .timer-box {
+            background: rgba(255,255,255,0.15);
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* Form Identitas Awal */
+        .login-wrapper {
+            max-width: 520px;
+            margin: 36px auto;
+            padding: 0 15px;
+        }
+        .login-card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 28px;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+            border-top: 5px solid var(--primary);
+        }
+        .login-card h2 { margin: 0 0 6px 0; color: var(--primary); font-size: 1.35rem; }
+        .login-sub { margin: 0 0 20px 0; color: #475569; font-size: 0.92rem; line-height: 1.5; }
+        .form-group { margin-bottom: 16px; }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 0.92rem;
+            color: #1e293b;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 11px 14px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.98rem;
+            background: #fff;
+            color: var(--text);
+        }
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-light);
+        }
+        .rules-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 14px 16px;
+            margin-bottom: 20px;
+            font-size: 0.86rem;
+            color: #334155;
+        }
+        .rules-box ul { margin: 6px 0 0 0; padding-left: 18px; line-height: 1.55; }
+        .btn-start {
+            background: var(--primary);
+            color: white;
+            width: 100%;
+            padding: 13px;
+            font-size: 1rem;
+            border-radius: 8px;
+        }
+        .error-text {
+            color: var(--danger);
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: none;
+        }
+
+        /* Area Ujian */
+        .exam-wrapper { display: none; }
+        .participant-bar {
+            max-width: 1200px;
+            margin: 16px auto 0 auto;
+            padding: 0 15px;
+        }
+        .participant-card {
+            background: white;
+            border-radius: 10px;
+            padding: 12px 20px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 24px;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.92rem;
+            border-left: 4px solid var(--primary-light);
+        }
+        .participant-info { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+        .btn-change-id {
+            background: #e2e8f0;
+            color: #1e293b;
+            padding: 6px 12px;
+            font-size: 0.82rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 16px auto 24px auto;
+            padding: 0 15px;
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 20px;
+        }
+        @media (max-width: 850px) { .container { grid-template-columns: 1fr; } }
+        .card {
+            background: var(--card);
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .q-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--bg);
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .q-badge {
+            background: var(--primary);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        .q-topic {
+            font-size: 0.85rem;
+            color: #475569;
+            background: #e2e8f0;
+            padding: 4px 10px;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+        .q-text { font-size: 1.08rem; line-height: 1.65; margin-bottom: 22px; }
+        .options { display: flex; flex-direction: column; gap: 12px; }
+        .option-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .option-item:hover { background-color: #eff6ff; border-color: var(--primary-light); }
+        .option-item.selected { background-color: #dbeafe; border-color: var(--primary); font-weight: 600; }
+        .option-item.correct-ans { background-color: #dcfce7; border-color: var(--success); }
+        .option-item.wrong-ans { background-color: #fee2e2; border-color: var(--danger); }
+        .opt-letter {
+            width: 30px; height: 30px;
+            border-radius: 50%;
+            background: #e2e8f0;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: bold;
+            margin-right: 14px;
+            flex-shrink: 0;
+        }
+        .option-item.selected .opt-letter { background: var(--primary); color: white; }
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 2px solid var(--bg);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        button {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+        button:disabled { opacity: 0.4; cursor: not-allowed; }
+        .btn-prev { background: #64748b; color: white; }
+        .btn-ragu { background: var(--warning); color: #1e293b; }
+        .btn-next { background: var(--primary); color: white; }
+        .btn-submit { background: var(--success); color: white; width: 100%; margin-top: 15px; padding: 12px; font-size: 1rem; }
+        .nav-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 15px; }
+        .nav-btn {
+            padding: 10px 0;
+            text-align: center;
+            border: 1px solid var(--border);
+            background: white;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            color: var(--text);
+        }
+        .nav-btn.active { border: 2px solid var(--primary); transform: scale(1.05); }
+        .nav-btn.answered { background: var(--success); color: white; border-color: var(--success); }
+        .nav-btn.ragu { background: var(--warning); color: #1e293b; border-color: var(--warning); }
+        .nav-btn.review-wrong { background: var(--danger); color: white; border-color: var(--danger); }
+        .legend { display: flex; gap: 12px; font-size: 0.8rem; margin-top: 15px; flex-wrap: wrap; }
+        .legend span { display: flex; align-items: center; gap: 5px; }
+        .box-ind { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+        .explanation {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8fafc;
+            border-left: 4px solid var(--primary);
+            border-radius: 4px;
+            display: none;
+        }
+        .result-banner {
+            display: none;
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .result-banner.forced {
+            background: linear-gradient(135deg, #991b1b, #dc2626);
+        }
+        .result-identity {
+            background: rgba(255, 255, 255, 0.14);
+            border-radius: 8px;
+            padding: 10px 14px;
+            margin: 10px auto 14px auto;
+            max-width: 640px;
+            font-size: 0.92rem;
+            line-height: 1.5;
+        }
+        .score-big { font-size: 2.2rem; font-weight: bold; margin: 8px 0; }
+        sup, sub { font-size: 0.75em; }
+
+        /* Modal Peringatan */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.72);
+            z-index: 999;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+        .modal-backdrop.show { display: flex; }
+        .modal-box {
+            background: white;
+            max-width: 460px;
+            width: 100%;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            border-top: 6px solid var(--danger);
+            text-align: center;
+        }
+        .modal-title { margin: 0 0 10px 0; color: var(--danger); font-size: 1.25rem; }
+        .modal-body { margin: 0 0 20px 0; line-height: 1.6; color: #334155; }
+        .btn-modal-ok { background: var(--primary); color: white; width: 100%; padding: 12px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>CAT OLIMPIADE MATEMATIKA SMP (Fokus Materi Kelas VII)</h1>
+    <div class="header-right" id="examHeaderControls" style="display: none;">
+        <div class="violation-badge" id="violationBadge">Pelanggaran: 0 / 3 Peringatan</div>
+        <div class="timer-box" id="timer">01:30:00</div>
+    </div>
+</header>
+
+<!-- Form Identitas Peserta -->
+<div class="login-wrapper" id="loginWrapper">
+    <div class="login-card">
+        <h2>Identitas Peserta Ujian</h2>
+        <p class="login-sub">Lengkapi data peserta sebelum memulai simulasi CAT Olimpiade Matematika SMP (35 soal).</p>
+
+        <div class="form-group">
+            <label for="inputNama">Nama Lengkap</label>
+            <input type="text" id="inputNama" placeholder="Contoh: Raka Pratama" autocomplete="name">
+        </div>
+
+        <div class="form-group">
+            <label for="inputKelas">Kelas</label>
+            <select id="inputKelas">
+                <option value="">-- Pilih Kelas --</option>
+                <option value="VII A">VII A</option>
+                <option value="VII B">VII B</option>
+                <option value="VII C">VII C</option>
+                <option value="VII D">VII D</option>
+                <option value="VII (Umum)">VII (Umum)</option>
+                <option value="VIII">VIII</option>
+                <option value="IX">IX</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="inputNoPeserta">Nomor Peserta</label>
+            <input type="text" id="inputNoPeserta" placeholder="Contoh: OSN-SMP-001">
+        </div>
+
+        <div class="rules-box">
+            <strong>Ketentuan Ujian &amp; Skor:</strong>
+            <ul>
+                <li>Skor: <strong>Benar +4</strong>, <strong>Salah 0</strong>, <strong>Tidak Menjawab 0</strong> (maksimal 140).</li>
+                <li>Dilarang membuka tab lain, menutup tab, atau meminimalkan jendela ujian.</li>
+                <li>Batas <strong>3 kali peringatan</strong>; pada <strong>pelanggaran ke-4</strong> ujian langsung ditutup dan diselesaikan otomatis.</li>
+            </ul>
+        </div>
+
+        <div class="error-text" id="loginError">Mohon lengkapi Nama, Kelas, dan Nomor Peserta terlebih dahulu.</div>
+        <button type="button" class="btn-start" id="btnStartExam">Mulai Ujian</button>
+    </div>
+</div>
+
+<!-- Halaman Ujian -->
+<div class="exam-wrapper" id="examWrapper">
+    <div class="participant-bar">
+        <div class="participant-card">
+            <div class="participant-info">
+                <span><strong>Nama:</strong> <span id="dispNama">-</span></span>
+                <span><strong>Kelas:</strong> <span id="dispKelas">-</span></span>
+                <span><strong>No. Peserta:</strong> <span id="dispNoPeserta">-</span></span>
+            </div>
+            <button type="button" class="btn-change-id" id="btnChangeIdentity">Ganti Identitas</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div>
+            <div class="result-banner" id="resultBanner">
+                <h2 id="resultTitle">Hasil Simulasi Olimpiade</h2>
+                <div class="result-identity" id="resultIdentity"></div>
+                <div class="score-big" id="scoreDisplay">0 / 140</div>
+                <p id="statDisplay"></p>
+                <p style="font-size: 0.9rem; opacity: 0.92;">Klik nomor soal di samping untuk melihat pembahasan lengkap setiap soal.</p>
+            </div>
+
+            <div class="card">
+                <div class="q-header">
+                    <span class="q-badge" id="qNumber">Soal No. 1</span>
+                    <span class="q-topic" id="qTopic">Memuat Topik...</span>
+                </div>
+                <div class="q-text" id="qText">Memuat soal...</div>
+                <div class="options" id="optionsContainer"></div>
+                
+                <div class="explanation" id="explanationBox">
+                    <strong>Pembahasan:</strong>
+                    <p id="explanationText" style="margin: 8px 0 0 0; line-height: 1.5;"></p>
+                </div>
+
+                <div class="controls">
+                    <button type="button" class="btn-prev" id="btnPrev">&laquo; Sebelumnya</button>
+                    <button type="button" class="btn-ragu" id="btnRagu">Ragu-Ragu</button>
+                    <button type="button" class="btn-next" id="btnNext">Selanjutnya &raquo;</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" style="height: fit-content;">
+            <h3 style="margin-top: 0; font-size: 1.05rem;">Navigasi Soal (35 Butir)</h3>
+            <p style="margin: 6px 0 0 0; font-size: 0.82rem; color: #475569;">
+                Skor: <strong>Benar +4</strong> | <strong>Salah 0</strong> | <strong>Kosong 0</strong>
+            </p>
+            <div class="nav-grid" id="navGrid"></div>
+            <div class="legend">
+                <span><i class="box-ind" style="background: var(--success);"></i> Dijawab</span>
+                <span><i class="box-ind" style="background: var(--warning);"></i> Ragu</span>
+                <span><i class="box-ind" style="background: white; border: 1px solid #cbd5e1;"></i> Kosong</span>
+            </div>
+            <button type="button" class="btn-submit" id="btnSubmit">Selesai &amp; Kumpulkan</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Peringatan Pelanggaran -->
+<div class="modal-backdrop" id="violationModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+        <h3 class="modal-title" id="modalTitle">Peringatan Pelanggaran!</h3>
+        <p class="modal-body" id="modalMessage"></p>
+        <button type="button" class="btn-modal-ok" id="btnCloseModal">Saya Mengerti, Lanjutkan Ujian</button>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const questions = [
+        {
+            topic: "Kelas VII - Bilangan Bulat",
+            q: "Operasi bintang (*) pada himpunan bilangan bulat didefinisikan sebagai <i>a</i> * <i>b</i> = <i>a</i><sup>2</sup> &minus; 2<i>ab</i> + <i>b</i>. Nilai dari (2 * (&minus;2)) * 4 adalah ....",
+            opts: ["16", "24", "36", "40"],
+            ans: 1,
+            exp: "Hitung 2 * (&minus;2) = 2<sup>2</sup> &minus; 2(2)(&minus;2) + (&minus;2) = 4 + 8 &minus; 2 = 10. Selanjutnya 10 * 4 = 10<sup>2</sup> &minus; 2(10)(4) + 4 = 100 &minus; 80 + 4 = 24."
+        },
+        {
+            topic: "Kelas VII - Pecahan Teleskopik",
+            q: "Nilai dari (1 &minus; 1/2<sup>2</sup>)(1 &minus; 1/3<sup>2</sup>)(1 &minus; 1/4<sup>2</sup>) &hellip; (1 &minus; 1/2026<sup>2</sup>) adalah ....",
+            opts: ["1013 / 2026", "2027 / 4052", "2025 / 4052", "1014 / 2026"],
+            ans: 1,
+            exp: "Gunakan identitas 1 &minus; 1/n<sup>2</sup> = (n &minus; 1)(n + 1)/n<sup>2</sup>. Perkalian menjadi (1&middot;3/2<sup>2</sup>)(2&middot;4/3<sup>2</sup>)&hellip;(2025&middot;2027/2026<sup>2</sup>). Suku tengah saling mencoret menyisakan (1/2) &times; (2027/2026) = 2027/4052."
+        },
+        {
+            topic: "Kelas VII - FPB & KPK",
+            q: "Banyaknya pasangan bilangan asli (<i>a</i>, <i>b</i>) dengan <i>a</i> &le; <i>b</i> yang memenuhi FPB(<i>a</i>, <i>b</i>) = 6 dan KPK(<i>a</i>, <i>b</i>) = 360 adalah ....",
+            opts: ["2", "3", "4", "6"],
+            ans: 2,
+            exp: "Misalkan a = 6x dan b = 6y dengan FPB(x, y) = 1. KPK(6x, 6y) = 6xy = 360 &rArr; xy = 60. Pasangan (x, y) relatif prima dengan x &le; y adalah (1, 60), (3, 20), (4, 15), dan (5, 12). Ada 4 pasangan."
+        },
+        {
+            topic: "Kelas VII - Keterbagian & Modulo",
+            q: "Jika bilangan 6 digit <u>74<i>a</i>78<i>b</i></u> habis dibagi 45, maka nilai terbesar dari <i>a</i> &times; <i>b</i> adalah ....",
+            opts: ["20", "25", "30", "35"],
+            ans: 1,
+            exp: "Habis dibagi 45 berarti habis dibagi 5 dan 9. Agar a &times; b maksimum, pilih b = 5. Jumlah digit = 7 + 4 + a + 7 + 8 + 5 = 31 + a harus kelipatan 9, maka 31 + a = 36 &rArr; a = 5. Jadi a &times; b = 5 &times; 5 = 25."
+        },
+        {
+            topic: "Kelas VII - Bilangan Berpangkat",
+            q: "Digit satuan dari hasil penjumlahan 3<sup>2025</sup> + 7<sup>2026</sup> + 2<sup>2027</sup> adalah ....",
+            opts: ["0", "2", "4", "6"],
+            ans: 0,
+            exp: "Siklus satuan 3: (3, 9, 7, 1), 2025 mod 4 = 1 &rarr; satuan 3. Siklus satuan 7: (7, 9, 3, 1), 2026 mod 4 = 2 &rarr; satuan 9. Siklus satuan 2: (2, 4, 8, 6), 2027 mod 4 = 3 &rarr; satuan 8. Jumlah satuan = 3 + 9 + 8 = 20 &rarr; digit satuannya 0."
+        },
+        {
+            topic: "Kelas VII - Bilangan Pecahan",
+            q: "Jika <i>x</i> = 1 + 1/(2 + 1/(2 + 1/(2 + &hellip;))), maka nilai dari <i>x</i><sup>2</sup> adalah ....",
+            opts: ["2", "3", "4", "5"],
+            ans: 0,
+            exp: "Perhatikan bagian berulang: x &minus; 1 = 1/(2 + (x &minus; 1)) = 1/(x + 1). Maka (x &minus; 1)(x + 1) = 1 &rArr; x<sup>2</sup> &minus; 1 = 1 &rArr; x<sup>2</sup> = 2."
+        },
+        {
+            topic: "Kelas VII - Teori Bilangan",
+            q: "Banyaknya faktor positif dari bilangan 720 yang merupakan bilangan genap adalah ....",
+            opts: ["18", "20", "24", "30"],
+            ans: 2,
+            exp: "Faktorisasi prima 720 = 2<sup>4</sup> &times; 3<sup>2</sup> &times; 5<sup>1</sup>. Total faktor = (4+1)(2+1)(1+1) = 30. Faktor ganjil berasal dari 3<sup>2</sup> &times; 5<sup>1</sup> yaitu (2+1)(1+1) = 6. Faktor genap = 30 &minus; 6 = 24."
+        },
+        {
+            topic: "Kelas VII - Bilangan Rasional",
+            q: "Bentuk pecahan paling sederhana dari bilangan desimal berulang 0,363636&hellip; + 0,181818&hellip; adalah ....",
+            opts: ["6 / 11", "7 / 11", "5 / 9", "13 / 22"],
+            ans: 0,
+            exp: "0,363636&hellip; = 36/99 = 4/11. Sedangkan 0,181818&hellip; = 18/99 = 2/11. Jumlahnya: 4/11 + 2/11 = 6/11."
+        },
+        {
+            topic: "Kelas VII - Himpunan",
+            q: "Dari 50 siswa peserta klub sains, 32 siswa menyukai Matematika, 28 siswa menyukai Fisika, dan <i>x</i> siswa menyukai keduanya. Selisih antara nilai maksimum dan nilai minimum dari <i>x</i> yang mungkin adalah ....",
+            opts: ["10", "14", "18", "22"],
+            ans: 2,
+            exp: "Nilai maksimum x terjadi jika himpunan Fisika termuat dalam Matematika, yaitu x<sub>maks</sub> = 28. Nilai minimum x terjadi jika semua siswa menyukai minimal satu pelajaran: x<sub>min</sub> = 32 + 28 &minus; 50 = 10. Selisihnya = 28 &minus; 10 = 18."
+        },
+        {
+            topic: "Kelas VII - Himpunan Bagian",
+            q: "Diketahui <i>A</i> = {1, 2, 3, 4, 5, 6, 7}. Banyaknya himpunan bagian dari <i>A</i> yang memiliki sedikitnya 2 anggota dan memuat angka 1 adalah ....",
+            opts: ["32", "63", "64", "127"],
+            ans: 1,
+            exp: "Karena angka 1 wajib masuk, pilih subset dari sisa 6 elemen {2, 3, 4, 5, 6, 7} yang berjumlah 2<sup>6</sup> = 64. Agar total anggota sedikitnya 2, buang himpunan kosong dari sisa elemen (hanya {1} saja). Jadi 64 &minus; 1 = 63."
+        },
+        {
+            topic: "Kelas VII - Operasi Himpunan",
+            q: "Jika <i>n</i>(<i>A</i> &minus; <i>B</i>) = 15, <i>n</i>(<i>B</i> &minus; <i>A</i>) = 19, dan <i>n</i>(<i>A</i> &cup; <i>B</i>) = 42, maka nilai dari <i>n</i>(<i>A</i>) + <i>n</i>(<i>B</i>) adalah ....",
+            opts: ["42", "50", "58", "66"],
+            ans: 1,
+            exp: "n(A &cap; B) = n(A &cup; B) &minus; n(A &minus; B) &minus; n(B &minus; A) = 42 &minus; 15 &minus; 19 = 8. Maka n(A) + n(B) = n(A &cup; B) + n(A &cap; B) = 42 + 8 = 50."
+        },
+        {
+            topic: "Kelas VII - Himpunan Bilangan",
+            q: "Banyaknya anggota himpunan <i>P</i> = {<i>x</i> | 1 &le; <i>x</i> &le; 200, <i>x</i> kelipatan 3 atau 4 tetapi bukan kelipatan 5} adalah ....",
+            opts: ["72", "76", "80", "84"],
+            ans: 2,
+            exp: "Kelipatan 3: &lfloor;200/3&rfloor; = 66. Kelipatan 4: &lfloor;200/4&rfloor; = 50. Kelipatan 12: &lfloor;200/12&rfloor; = 16. Gabungan (3 atau 4) = 66 + 50 &minus; 16 = 100. Kurangi kelipatan 15 (13) dan kelipatan 20 (10), tambah kembali kelipatan 60 (3). Total = 100 &minus; (13 + 10 &minus; 3) = 80."
+        },
+        {
+            topic: "Kelas VII - Bentuk Aljabar",
+            q: "Diketahui <i>x</i> + 1/<i>x</i> = 5. Nilai dari <i>x</i><sup>3</sup> + 1/<i>x</i><sup>3</sup> adalah ....",
+            opts: ["110", "115", "120", "125"],
+            ans: 0,
+            exp: "Gunakan identitas (x + 1/x)<sup>3</sup> = x<sup>3</sup> + 1/x<sup>3</sup> + 3(x + 1/x). Substitusi x + 1/x = 5: 5<sup>3</sup> = x<sup>3</sup> + 1/x<sup>3</sup> + 3(5) &rArr; 125 &minus; 15 = 110."
+        },
+        {
+            topic: "Kelas VII - Pemfaktoran Aljabar",
+            q: "Jika <i>a</i> + <i>b</i> + <i>c</i> = 0 dan <i>abc</i> = 12, maka nilai dari <i>a</i><sup>3</sup> + <i>b</i><sup>3</sup> + <i>c</i><sup>3</sup> adalah ....",
+            opts: ["0", "12", "24", "36"],
+            ans: 3,
+            exp: "Identitas aljabar: a<sup>3</sup> + b<sup>3</sup> + c<sup>3</sup> &minus; 3abc = (a + b + c)(a<sup>2</sup> + b<sup>2</sup> + c<sup>2</sup> &minus; ab &minus; bc &minus; ca). Karena a + b + c = 0, maka a<sup>3</sup> + b<sup>3</sup> + c<sup>3</sup> = 3abc = 3(12) = 36."
+        },
+        {
+            topic: "Kelas VII - Persamaan Linear Satu Variabel",
+            q: "Nilai <i>x</i> yang memenuhi persamaan (<i>x</i> &minus; 1)/2 + (<i>x</i> &minus; 2)/3 + (<i>x</i> &minus; 3)/4 = 17/3 adalah ....",
+            opts: ["6", "7", "8", "9"],
+            ans: 1,
+            exp: "Kalikan kedua ruas dengan KPK(2, 3, 4) = 12: 6(x &minus; 1) + 4(x &minus; 2) + 3(x &minus; 3) = 68 &rArr; 13x &minus; 23 = 68 &rArr; 13x = 91 &rArr; x = 7."
+        },
+        {
+            topic: "Kelas VII - Pertidaksamaan Linear",
+            q: "Banyaknya bilangan bulat <i>x</i> yang memenuhi pertidaksamaan |2<i>x</i> &minus; 5| &lt; 9 adalah ....",
+            opts: ["7", "8", "9", "10"],
+            ans: 1,
+            exp: "&minus;9 &lt; 2x &minus; 5 &lt; 9 &rArr; &minus;4 &lt; 2x &lt; 14 &rArr; &minus;2 &lt; x &lt; 7. Bilangan bulat x adalah {&minus;1, 0, 1, 2, 3, 4, 5, 6}, berjumlah 8 bilangan."
+        },
+        {
+            topic: "Kelas VII - Aljabar Sistem",
+            q: "Diketahui <i>ab</i> = 6, <i>bc</i> = 12, dan <i>ca</i> = 8 dengan <i>a, b, c</i> &gt; 0. Nilai dari <i>a</i> + <i>b</i> + <i>c</i> adalah ....",
+            opts: ["8", "9", "10", "11"],
+            ans: 1,
+            exp: "Kalikan ketiganya: (abc)<sup>2</sup> = 6 &times; 12 &times; 8 = 576 &rArr; abc = 24. Maka c = 24/6 = 4, a = 24/12 = 2, dan b = 24/8 = 3. Jadi a + b + c = 2 + 3 + 4 = 9."
+        },
+        {
+            topic: "Kelas VII - Perbandingan Berbalik Nilai",
+            q: "Andi dapat mengecat sebuah tembok dalam waktu 6 jam, Budi dalam 8 jam, dan Candra dalam 12 jam. Jika mereka bertiga bekerja bersama-sama, waktu yang dibutuhkan untuk menyelesaikan pekerjaan tersebut adalah ....",
+            opts: ["2 jam 20 menit", "2 jam 40 menit", "3 jam", "3 jam 15 menit"],
+            ans: 1,
+            exp: "Kecepatan gabungan = 1/6 + 1/8 + 1/12 = (4 + 3 + 2)/24 = 9/24 = 3/8 bagian per jam. Waktu selesai = 8/3 jam = 2 jam 40 menit."
+        },
+        {
+            topic: "Kelas VII - Perbandingan Campuran",
+            q: "Sebuah wadah berisi 40 liter larutan garam dengan kadar 15%. Berapa liter air murni yang harus diuapkan agar kadar garam dalam larutan menjadi 25%?",
+            opts: ["12 liter", "15 liter", "16 liter", "20 liter"],
+            ans: 2,
+            exp: "Massa garam tetap = 15% &times; 40 = 6 liter. Setelah penguapan sebanyak x liter, 6 / (40 &minus; x) = 25% = 1/4 &rArr; 40 &minus; x = 24 &rArr; x = 16 liter."
+        },
+        {
+            topic: "Kelas VII - Aritmetika Sosial",
+            q: "Seorang pedagang menjual dua buah sepeda masing-masing seharga Rp2.400.000,00. Dari sepeda pertama ia mendapat untung 20%, sedangkan dari sepeda kedua ia rugi 20%. Secara keseluruhan pedagang tersebut mengalami ....",
+            opts: ["Impas (tidak untung/rugi)", "Rugi Rp100.000,00", "Rugi Rp200.000,00", "Untung Rp200.000,00"],
+            ans: 2,
+            exp: "Harga beli 1 = 2.400.000 / 1,2 = Rp2.000.000. Harga beli 2 = 2.400.000 / 0,8 = Rp3.000.000. Total modal = Rp5.000.000, total jual = Rp4.800.000. Jadi rugi Rp200.000,00."
+        },
+        {
+            topic: "Kelas VII - Rasio & Skala",
+            q: "Perbandingan uang Ani dan Budi adalah 3 : 4, sedangkan perbandingan uang Budi dan Cici adalah 6 : 5. Jika selisih uang Ani dan Cici adalah Rp14.000,00, maka jumlah uang mereka bertiga adalah ....",
+            opts: ["Rp310.000,00", "Rp350.000,00", "Rp420.000,00", "Rp434.000,00"],
+            ans: 3,
+            exp: "Samakan rasio Budi (KPK 4 dan 6 = 12): Ani : Budi : Cici = 9 : 12 : 10. Selisih Ani dan Cici = 10 &minus; 9 = 1 bagian = Rp14.000. Total rasio = 9 + 12 + 10 = 31 bagian &rArr; 31 &times; 14.000 = Rp434.000,00."
+        },
+        {
+            topic: "Kelas VII - Garis dan Sudut",
+            q: "Dua garis sejajar dipotong oleh sebuah garis transversal sehingga membentuk dua sudut dalam sepihak yang besarnya masing-masing (3<i>x</i> + 15)&deg; dan (2<i>x</i> + 25)&deg;. Besar pelurus dari sudut terkecilnya adalah ....",
+            opts: ["81&deg;", "99&deg;", "101&deg;", "115&deg;"],
+            ans: 1,
+            exp: "Sudut dalam sepihak berjumlah 180&deg;: (3x + 15) + (2x + 25) = 180 &rArr; 5x + 40 = 180 &rArr; x = 28. Sudut-sudutnya: 99&deg; dan 81&deg;. Pelurus dari 81&deg; adalah 180&deg; &minus; 81&deg; = 99&deg;."
+        },
+        {
+            topic: "Kelas VII - Segitiga",
+            q: "Banyaknya segitiga dengan keliling 15 cm yang panjang sisi-sisinya merupakan bilangan bulat adalah ....",
+            opts: ["5", "6", "7", "8"],
+            ans: 2,
+            exp: "Syarat segitiga: a + b + c = 15 dan sisi terpanjang c &lt; 15/2 = 7,5 &rArr; c &le; 7. Kombinasi (a, b, c) dengan a &le; b &le; c: (1,7,7), (2,6,7), (3,5,7), (4,4,7), (3,6,6), (4,5,6), (5,5,5). Total ada 7 segitiga."
+        },
+        {
+            topic: "Kelas VII - Luas Segiempat",
+            q: "Persegi panjang <i>ABCD</i> memiliki luas 120 cm<sup>2</sup>. Titik <i>E</i> terletak pada sisi <i>AB</i> sehingga <i>AE</i> : <i>EB</i> = 1 : 2, dan titik <i>F</i> adalah titik tengah sisi <i>BC</i>. Luas segitiga <i>DEF</i> adalah ....",
+            opts: ["35 cm<sup>2</sup>", "40 cm<sup>2</sup>", "45 cm<sup>2</sup>", "50 cm<sup>2</sup>"],
+            ans: 3,
+            exp: "Misal AB = 6, BC = 20 (luas = 120). Maka AE = 2, EB = 4, BF = 10, FC = 10. Luas &Delta;DAE = 1/2 &times; 2 &times; 20 = 20. Luas &Delta;EBF = 1/2 &times; 4 &times; 10 = 20. Luas &Delta;FCD = 1/2 &times; 10 &times; 6 = 30. Luas &Delta;DEF = 120 &minus; (20 + 20 + 30) = 50 cm<sup>2</sup>."
+        },
+        {
+            topic: "Kelas VII - Sudut Poligon",
+            q: "Sebuah segi-<i>n</i> beraturan memiliki besar sudut dalam 156&deg;. Banyaknya diagonal yang dapat ditarik pada segi-<i>n</i> tersebut adalah ....",
+            opts: ["77", "90", "104", "119"],
+            ans: 1,
+            exp: "Sudut luar = 180&deg; &minus; 156&deg; = 24&deg;. Maka n = 360&deg; / 24&deg; = 15. Banyak diagonal segi-15 = n(n &minus; 3)/2 = 15 &times; 12 / 2 = 90."
+        },
+        {
+            topic: "Kelas VII - Keliling & Luas",
+            q: "Sebuah persegi dipotong menjadi 3 persegi panjang yang kongruen. Jika keliling masing-masing persegi panjang tersebut adalah 32 cm, maka luas persegi mula-mula adalah ....",
+            opts: ["81 cm<sup>2</sup>", "100 cm<sup>2</sup>", "144 cm<sup>2</sup>", "196 cm<sup>2</sup>"],
+            ans: 2,
+            exp: "Misal sisi persegi adalah s. Persegi panjang memiliki panjang s dan lebar s/3. Keliling = 2(s + s/3) = 8s/3 = 32 &rArr; s = 12 cm. Luas persegi = 12<sup>2</sup> = 144 cm<sup>2</sup>."
+        },
+        {
+            topic: "Kelas VIII - Pola Bilangan",
+            q: "Jumlah 50 suku pertama dari deret 1 &minus; 2 + 3 &minus; 4 + 5 &minus; 6 + &hellip; adalah ....",
+            opts: ["&minus;50", "&minus;25", "25", "50"],
+            ans: 1,
+            exp: "Kelompokkan per dua suku: (1 &minus; 2) + (3 &minus; 4) + &hellip; + (49 &minus; 50). Terdapat 25 pasang yang masing-masing bernilai &minus;1. Total = 25 &times; (&minus;1) = &minus;25."
+        },
+        {
+            topic: "Kelas VIII - Teorema Pythagoras",
+            q: "Sebuah segitiga siku-siku memiliki panjang sisi miring 17 cm dan keliling 40 cm. Luas segitiga tersebut adalah ....",
+            opts: ["60 cm<sup>2</sup>", "68 cm<sup>2</sup>", "120 cm<sup>2</sup>", "136 cm<sup>2</sup>"],
+            ans: 0,
+            exp: "a + b = 40 &minus; 17 = 23 dan a<sup>2</sup> + b<sup>2</sup> = 17<sup>2</sup> = 289. Kuadratkan: (a + b)<sup>2</sup> = a<sup>2</sup> + b<sup>2</sup> + 2ab &rArr; 529 = 289 + 2ab &rArr; 2ab = 240 &rArr; ab = 120. Luas = 1/2 ab = 60 cm<sup>2</sup>."
+        },
+        {
+            topic: "Kelas VIII - Persamaan Garis Lurus",
+            q: "Titik <i>A</i>(2, <i>k</i>), <i>B</i>(5, 11), dan <i>C</i>(&minus;1, &minus;1) terletak pada satu garis lurus (kolinear). Nilai <i>k</i> adalah ....",
+            opts: ["3", "4", "5", "6"],
+            ans: 2,
+            exp: "Gradien BC = (11 &minus; (&minus;1)) / (5 &minus; (&minus;1)) = 12 / 6 = 2. Gradien AB = (11 &minus; k) / (5 &minus; 2) = 2 &rArr; 11 &minus; k = 6 &rArr; k = 5."
+        },
+        {
+            topic: "Kelas VIII - Lingkaran",
+            q: "Dua buah lingkaran masing-masing berjari-jari 10 cm dan 3 cm. Jika jarak antara kedua pusat lingkaran tersebut adalah 25 cm, maka panjang garis singgung persekutuan luarnya adalah ....",
+            opts: ["20 cm", "22 cm", "24 cm", "26 cm"],
+            ans: 2,
+            exp: "GSPL = &radic;(d<sup>2</sup> &minus; (R &minus; r)<sup>2</sup>) = &radic;(25<sup>2</sup> &minus; (10 &minus; 3)<sup>2</sup>) = &radic;(625 &minus; 49) = &radic;576 = 24 cm."
+        },
+        {
+            topic: "Kelas VIII - Statistika",
+            q: "Rata-rata nilai ulangan 15 siswa adalah 74. Jika nilai Budi digabungkan, rata-ratanya menjadi 75. Kemudian nilai Cici juga digabungkan sehingga rata-ratanya menjadi 74. Selisih nilai Budi dan Cici adalah ....",
+            opts: ["28", "30", "32", "34"],
+            ans: 2,
+            exp: "Total 15 siswa = 15 &times; 74 = 1110. Total 16 siswa = 16 &times; 75 = 1200 &rArr; Nilai Budi = 1200 &minus; 1110 = 90. Total 17 siswa = 17 &times; 74 = 1258 &rArr; Nilai Cici = 1258 &minus; 1200 = 58. Selisih = 90 &minus; 58 = 32."
+        },
+        {
+            topic: "Kelas VIII - Peluang",
+            q: "Dua buah dadu setimbang dilempar bersamaan. Peluang munculnya mata dadu berjumlah bilangan prima adalah ....",
+            opts: ["5 / 12", "7 / 18", "1 / 3", "15 / 36"],
+            ans: 0,
+            exp: "Jumlah prima yang mungkin: 2 (1 cara), 3 (2 cara), 5 (4 cara), 7 (6 cara), 11 (2 cara). Total kejadian = 1 + 2 + 4 + 6 + 2 = 15. Peluang = 15/36 = 5/12."
+        },
+        {
+            topic: "Kelas IX - Persamaan Kuadrat",
+            q: "Jika <i>p</i> dan <i>q</i> adalah akar-akar persamaan kuadrat <i>x</i><sup>2</sup> &minus; 6<i>x</i> + 4 = 0, maka nilai dari <i>p</i>/<i>q</i> + <i>q</i>/<i>p</i> adalah ....",
+            opts: ["5", "6", "7", "8"],
+            ans: 2,
+            exp: "p + q = 6 dan pq = 4. Bentuk p/q + q/p = (p<sup>2</sup> + q<sup>2</sup>)/pq = ((p + q)<sup>2</sup> &minus; 2pq)/pq = (36 &minus; 8)/4 = 28/4 = 7."
+        },
+        {
+            topic: "Kelas IX - Kesebangunan",
+            q: "Pada segitiga <i>ABC</i>, titik <i>D</i> pada <i>AB</i> dan <i>E</i> pada <i>AC</i> sedemikian sehingga <i>DE</i> sejajar <i>BC</i>. Jika <i>AD</i> = 4 cm, <i>DB</i> = 6 cm, dan luas segitiga <i>ADE</i> = 16 cm<sup>2</sup>, maka luas trapesium <i>DBCE</i> adalah ....",
+            opts: ["36 cm<sup>2</sup>", "64 cm<sup>2</sup>", "84 cm<sup>2</sup>", "100 cm<sup>2</sup>"],
+            ans: 2,
+            exp: "Perbandingan sisi &Delta;ADE : &Delta;ABC = 4 : (4 + 6) = 2 : 5. Perbandingan luasnya = 2<sup>2</sup> : 5<sup>2</sup> = 4 : 25. Luas &Delta;ABC = (25/4) &times; 16 = 100 cm<sup>2</sup>. Luas trapesium DBCE = 100 &minus; 16 = 84 cm<sup>2</sup>."
+        },
+        {
+            topic: "Kombinatorika Olimpiade",
+            q: "Banyaknya bilangan ratusan yang terdiri dari angka-angka berbeda yang dapat disusun dari angka {0, 1, 2, 3, 4, 5} dan habis dibagi 5 adalah ....",
+            opts: ["32", "36", "40", "48"],
+            ans: 1,
+            exp: "Kasus 1 (satuan 0): posisi ratusan ada 5 pilihan (1-5), puluhan ada 4 pilihan &rarr; 5 &times; 4 &times; 1 = 20. Kasus 2 (satuan 5): ratusan ada 4 pilihan (1-4, 0 tidak boleh), puluhan ada 4 pilihan &rarr; 4 &times; 4 &times; 1 = 16. Total = 20 + 16 = 36 bilangan."
+        }
+    ];
+
+    const MAX_WARNINGS = 3; // 3 kali peringatan; pelanggaran ke-4 langsung tutup & selesaikan
+    let participant = { nama: "", kelas: "", noPeserta: "" };
+    let examStarted = false;
+    let currentIdx = 0;
+    let userAnswers = new Array(questions.length).fill(null);
+    let raguFlags = new Array(questions.length).fill(false);
+    let isSubmitted = false;
+    let timeLeft = 90 * 60;
+    let violations = 0;
+    let lastViolationTime = 0;
+    let timerInterval = null;
+
+    const modalEl = document.getElementById('violationModal');
+    const modalTitleEl = document.getElementById('modalTitle');
+    const modalMessageEl = document.getElementById('modalMessage');
+    const violationBadgeEl = document.getElementById('violationBadge');
+
+    function updateViolationBadge() {
+        if (violations <= MAX_WARNINGS) {
+            violationBadgeEl.innerText = 'Pelanggaran: ' + violations + ' / ' + MAX_WARNINGS + ' Peringatan';
+        } else {
+            violationBadgeEl.innerText = 'Pelanggaran: 4 / 3 (Ujian Ditutup)';
+        }
+    }
+
+    function showViolationModal(title, message, isFinal) {
+        modalTitleEl.innerText = title;
+        modalMessageEl.innerHTML = message;
+        document.getElementById('btnCloseModal').style.display = isFinal ? 'none' : 'inline-block';
+        modalEl.classList.add('show');
+    }
+
+    document.getElementById('btnCloseModal').addEventListener('click', function() {
+        modalEl.classList.remove('show');
+    });
+
+    function recordViolation(reasonText) {
+        if (!examStarted || isSubmitted) return;
+
+        const now = Date.now();
+        if (now - lastViolationTime < 600) return;
+        lastViolationTime = now;
+
+        violations++;
+        updateViolationBadge();
+
+        if (violations <= MAX_WARNINGS) {
+            const sisa = MAX_WARNINGS - violations;
+            const sisaMsg = sisa > 0
+                ? 'Sisa kesempatan peringatan: <strong>' + sisa + ' kali lagi</strong>. Jika terjadi pelanggaran ke-4, ujian akan langsung ditutup dan diselesaikan otomatis.'
+                : 'Ini adalah <strong>peringatan terakhir (ke-3)</strong>. Jika Anda melakukan pelanggaran sekali lagi (ke-4), ujian akan langsung ditutup dan dikumpulkan otomatis!';
+
+            showViolationModal(
+                'Peringatan Ke-' + violations + ' dari ' + MAX_WARNINGS,
+                'Sistem mendeteksi aktivitas <strong>' + reasonText + '</strong>.<br><br>' + sisaMsg,
+                false
+            );
+        } else {
+            submitExam(true, true, reasonText);
+        }
+    }
+
+    document.addEventListener('visibilitychange', function() {
+        if (document.hidden && examStarted && !isSubmitted) {
+            recordViolation('berpindah tab, menutup tab/jendela, atau meminimalkan browser');
+        }
+    });
+
+    window.addEventListener('blur', function() {
+        if (examStarted && !isSubmitted) {
+            recordViolation('meninggalkan halaman ujian atau membuka aplikasi/jendela lain');
+        }
+    });
+
+    window.addEventListener('beforeunload', function(e) {
+        if (examStarted && !isSubmitted) {
+            e.preventDefault();
+            e.returnValue = 'Ujian masih berlangsung. Menutup atau memuat ulang halaman dapat tercatat sebagai pelanggaran.';
+            return e.returnValue;
+        }
+    });
+
+    function startTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        const timerEl = document.getElementById('timer');
+        timerInterval = setInterval(function() {
+            if (isSubmitted) { clearInterval(timerInterval); return; }
+            timeLeft--;
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                submitExam(true, false, '');
+                return;
+            }
+            const h = String(Math.floor(timeLeft / 3600)).padStart(2, '0');
+            const m = String(Math.floor((timeLeft % 3600) / 60)).padStart(2, '0');
+            const s = String(timeLeft % 60).padStart(2, '0');
+            timerEl.innerText = h + ':' + m + ':' + s;
+        }, 1000);
+    }
+
+    document.getElementById('btnStartExam').addEventListener('click', function() {
+        const nama = document.getElementById('inputNama').value.trim();
+        const kelas = document.getElementById('inputKelas').value.trim();
+        const noPeserta = document.getElementById('inputNoPeserta').value.trim();
+        const errEl = document.getElementById('loginError');
+
+        if (!nama || !kelas || !noPeserta) {
+            errEl.style.display = 'block';
+            return;
+        }
+
+        errEl.style.display = 'none';
+        participant = { nama: nama, kelas: kelas, noPeserta: noPeserta };
+
+        document.getElementById('dispNama').innerText = nama;
+        document.getElementById('dispKelas').innerText = kelas;
+        document.getElementById('dispNoPeserta').innerText = noPeserta;
+
+        document.getElementById('loginWrapper').style.display = 'none';
+        document.getElementById('examWrapper').style.display = 'block';
+        document.getElementById('examHeaderControls').style.display = 'flex';
+
+        if (!examStarted) {
+            examStarted = true;
+            updateViolationBadge();
+            loadQuestion(0);
+            startTimer();
+        }
+    });
+
+    document.getElementById('btnChangeIdentity').addEventListener('click', function() {
+        if (isSubmitted) return;
+        document.getElementById('inputNama').value = participant.nama;
+        document.getElementById('inputKelas').value = participant.kelas;
+        document.getElementById('inputNoPeserta').value = participant.noPeserta;
+        document.getElementById('loginWrapper').style.display = 'block';
+        document.getElementById('examWrapper').style.display = 'none';
+    });
+
+    function renderNav() {
+        const navGrid = document.getElementById('navGrid');
+        navGrid.innerHTML = '';
+        questions.forEach(function(_, idx) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'nav-btn';
+            btn.innerText = idx + 1;
+            if (idx === currentIdx) btn.classList.add('active');
+            
+            if (isSubmitted) {
+                if (userAnswers[idx] === questions[idx].ans) {
+                    btn.classList.add('answered');
+                } else {
+                    btn.classList.add('review-wrong');
+                }
+            } else {
+                if (raguFlags[idx]) btn.classList.add('ragu');
+                else if (userAnswers[idx] !== null) btn.classList.add('answered');
+            }
+            
+            btn.addEventListener('click', function() { loadQuestion(idx); });
+            navGrid.appendChild(btn);
+        });
+    }
+
+    function loadQuestion(idx) {
+        currentIdx = idx;
+        const q = questions[idx];
+        document.getElementById('qNumber').innerText = 'Soal No. ' + (idx + 1);
+        document.getElementById('qTopic').innerText = q.topic;
+        document.getElementById('qText').innerHTML = q.q;
+
+        const optsContainer = document.getElementById('optionsContainer');
+        optsContainer.innerHTML = '';
+        const letters = ['A', 'B', 'C', 'D'];
+
+        q.opts.forEach(function(opt, i) {
+            const div = document.createElement('div');
+            div.className = 'option-item';
+            
+            if (isSubmitted) {
+                if (i === q.ans) div.classList.add('correct-ans');
+                else if (userAnswers[idx] === i) div.classList.add('wrong-ans');
+            } else {
+                if (userAnswers[idx] === i) div.classList.add('selected');
+                div.addEventListener('click', function() {
+                    userAnswers[currentIdx] = i;
+                    loadQuestion(currentIdx);
+                });
+            }
+
+            div.innerHTML = '<span class="opt-letter">' + letters[i] + '</span> <span>' + opt + '</span>';
+            optsContainer.appendChild(div);
+        });
+
+        const expBox = document.getElementById('explanationBox');
+        if (isSubmitted) {
+            expBox.style.display = 'block';
+            document.getElementById('explanationText').innerHTML = q.exp;
+        } else {
+            expBox.style.display = 'none';
+        }
+
+        document.getElementById('btnPrev').disabled = idx === 0;
+        document.getElementById('btnNext').disabled = idx === questions.length - 1;
+        document.getElementById('btnRagu').style.display = isSubmitted ? 'none' : 'inline-block';
+        renderNav();
+    }
+
+    document.getElementById('btnPrev').addEventListener('click', function() {
+        if (currentIdx > 0) loadQuestion(currentIdx - 1);
+    });
+
+    document.getElementById('btnNext').addEventListener('click', function() {
+        if (currentIdx < questions.length - 1) loadQuestion(currentIdx + 1);
+    });
+
+    document.getElementById('btnRagu').addEventListener('click', function() {
+        if (!isSubmitted) {
+            raguFlags[currentIdx] = !raguFlags[currentIdx];
+            renderNav();
+        }
+    });
+
+    function submitExam(auto, byViolation, lastReason) {
+        if (isSubmitted) return;
+
+        if (!auto && !byViolation) {
+            const unanswered = userAnswers.filter(function(a) { return a === null; }).length;
+            const confirmMsg = unanswered > 0 
+                ? 'Masih ada ' + unanswered + ' soal belum dijawab. Yakin ingin mengumpulkan?'
+                : 'Apakah Anda yakin ingin mengakhiri ujian dan melihat hasil?';
+            if (!confirm(confirmMsg)) return;
+        }
+
+        isSubmitted = true;
+        if (timerInterval) clearInterval(timerInterval);
+        document.getElementById('btnSubmit').style.display = 'none';
+        document.getElementById('btnChangeIdentity').style.display = 'none';
+        
+        let correct = 0, wrong = 0, empty = 0;
+        questions.forEach(function(q, idx) {
+            if (userAnswers[idx] === null) empty++;
+            else if (userAnswers[idx] === q.ans) correct++;
+            else wrong++;
+        });
+
+        // Pengaturan skor: Benar = +4, Salah = 0, Tidak menjawab = 0
+        const score = correct * 4;
+        const maxScore = questions.length * 4;
+
+        document.getElementById('resultIdentity').innerHTML =
+            '<strong>Nama:</strong> ' + participant.nama +
+            ' &nbsp;|&nbsp; <strong>Kelas:</strong> ' + participant.kelas +
+            ' &nbsp;|&nbsp; <strong>No. Peserta:</strong> ' + participant.noPeserta;
+
+        const banner = document.getElementById('resultBanner');
+        banner.style.display = 'block';
+
+        if (byViolation) {
+            banner.classList.add('forced');
+            document.getElementById('resultTitle').innerText = 'Ujian Ditutup Otomatis (Pelanggaran Ke-4)';
+            showViolationModal(
+                'Ujian Dihentikan & Diselesaikan',
+                'Anda telah melewati batas 3 kali peringatan setelah terdeteksi <strong>' + (lastReason || 'melakukan pelanggaran') + '</strong>.<br><br>Sesi ujian resmi ditutup dan jawaban peserta <strong>' + participant.nama + '</strong> (' + participant.noPeserta + ') telah dikumpulkan otomatis.',
+                true
+            );
+        } else {
+            banner.classList.remove('forced');
+            document.getElementById('resultTitle').innerText = auto ? 'Waktu Habis — Ujian Selesai' : 'Hasil Simulasi Olimpiade';
+        }
+
+        document.getElementById('scoreDisplay').innerText = 'Skor: ' + score + ' / ' + maxScore;
+        document.getElementById('statDisplay').innerText = 'Benar: ' + correct + ' (+4) | Salah: ' + wrong + ' (0) | Kosong: ' + empty + ' (0)';
+
+        loadQuestion(0);
+    }
+
+    document.getElementById('btnSubmit').addEventListener('click', function() { submitExam(false, false, ''); });
+});
+</script>
+</body>
+</html>
